@@ -1,5 +1,4 @@
 import type { EfemerideHoy, TipoEfemeride } from "@/lib/calendarioGarden";
-
 const TIPO_EMOJI: Record<TipoEfemeride, string> = {
   cumpleanos: "🎂",
   aniversario: "🎉",
