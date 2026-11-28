@@ -39,7 +39,7 @@ export function Spinner({
     <span
       role="status"
       aria-label={label}
-      className={`inline-block shrink-0 motion-safe:animate-spin ${className}`}
+      className={`inline-block shrink-0 animate-spin ${className}`}
       style={{ width: size, height: size, animationDuration: `${spinMs}ms`, animationTimingFunction: "linear" }}
     >
       <svg viewBox="0 0 100 100" className="block h-full w-full">
@@ -53,7 +53,7 @@ export function Spinner({
           strokeWidth={sw}
           strokeLinecap="butt"
           strokeDasharray="70 194"
-          className={shouldBreathe ? "motion-safe:animate-arc-breathe" : undefined}
+          className={shouldBreathe ? "animate-arc-breathe" : undefined}
         />
       </svg>
     </span>

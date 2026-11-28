@@ -612,11 +612,6 @@ textarea::placeholder {
 .spinner {
   animation: spinner-rotate 0.7s linear infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation: none;
-  }
-}
 
 /* "Ingresando..." con puntos que van y vienen — solo aparece si el login
    tarda más de lo esperado (ver AuthScreen.tsx), para reforzar que sigue en

@@ -73,9 +73,6 @@ export default function LogoLoader({
           45%     { transform: translateX(-50%) scaleX(.6); opacity: .1; }
         }
         @keyframes oea-dots { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
-        @media (prefers-reduced-motion: reduce) {
-          .oea-pin, .oea-shadow, .oea-dot { animation: none !important; }
-        }
       `}</style>
 
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>

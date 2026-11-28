@@ -50,3 +50,6 @@ next-env.d.ts
 /prisma/data/*.xlsx
 /prisma/data/*.docx
 /prisma/data/*.csv
+
+.vercel
+.env*
