@@ -598,3 +598,39 @@ model AuditLog {
 
   @@map("audit_logs")
 }
+
+// Registro de actividad (terminal de administradores en
+// /configuracion/actividad): una fila por cada cambio de datos hecho en la
+// app. Se llena SOLO, desde la extensión de Prisma de src/lib/movimientos/ —
+// no hace falta registrar nada a mano en las acciones. Se guarda para siempre.
+// id autoincremental (no cuid) para poder pedir "detalle 4821" en la terminal.
+model Movimiento {
+  id            Int      @id @default(autoincrement())
+  createdAt     DateTime @default(now())
+  usuarioId     String?
+  usuarioNombre String?  // null = lo hizo la app sola (cron, script)
+  categoria     String   // ALTA | IMPORTACION | PASE | BAJA | COMISION | REINTEGRO | VALIDACION | EDICION | LICENCIA | TURNO | ...
+  accion        String   // CREAR | EDITAR | BORRAR
+  modelo        String   // modelo de Prisma afectado (Agente, Licencia, ...)
+  registroId    String?
+  agenteId      String?
+  agenteNombre  String?  // "APELLIDOS, Nombres" al momento del cambio
+  // Foto del efectivo AL MOMENTO del movimiento (para filtrar turno:A o
+  // tipopersonal:becario según lo que era entonces, no lo que es hoy).
+  agenteTurno        String?
+  agenteTipoPersonal String?
+  // Textos normalizados (minúsculas, sin acentos) para buscar desde la terminal.
+  agenteBusqueda     String? // "apellidos nombres dni"
+  textoBusqueda      String? // resumen + usuario + agente + valores del detalle
+  resumen       String   // texto legible de una línea
+  detalle       Json?    // { cambios: [{campo, anterior, nuevo}] } u otros datos
+  cantidad      Int      @default(1) // > 1 en cambios masivos (importación, etc.)
+
+  @@index([createdAt])
+  @@index([agenteId])
+  @@index([usuarioId])
+  @@index([categoria])
+  @@index([agenteTurno])
+  @@index([agenteTipoPersonal])
+  @@map("movimientos")
+}

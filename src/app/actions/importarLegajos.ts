@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { enLote } from "@/lib/movimientos/registro";
 import { createClient } from "@/lib/supabase/server";
 import { invalidateAgentesCache } from "@/lib/redis";
 import { parseArchivo, mapearFila, type DatosImportLegajo, type FilaImportOk, type FilaImportError } from "@/lib/importLegajos";
@@ -180,7 +181,11 @@ export async function confirmarImportacion(
   filas: DatosImportLegajo[]
 ): Promise<{ ok: true; data: ResultadoImport } | { ok: false; error: string }> {
   try {
-    const data = await _confirmarImportacion(filas);
+    // En la terminal de actividad la importación queda como UNA línea
+    // ("Importó 12 legajos"), no una por legajo.
+    const data = await enLote({ modelo: "Agente", categoria: "IMPORTACION", verbo: "Importó" }, () =>
+      _confirmarImportacion(filas)
+    );
     return { ok: true, data };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "No se pudo completar la importación" };

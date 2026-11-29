@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { Home, Users, Building2, Clock, ClipboardList, Settings, Lock, X, type LucideIcon } from "lucide-react";
+import { Home, Users, Building2, Clock, ClipboardList, Settings, Lock, X, SquareTerminal, type LucideIcon } from "lucide-react";
 import type { RolUsuario } from "@/types";
 import { useMobileSidebar } from "./MobileSidebarContext";
 
@@ -34,7 +34,10 @@ export default function Sidebar({ rol }: { rol: RolUsuario }) {
   const esReadonly = rol === "READONLY";
 
   const footerItems = ROLES_ADMIN.includes(rol)
-    ? [{ href: "/configuracion/usuarios", label: "Roles de Usuario", icon: Settings }]
+    ? [
+        { href: "/configuracion/actividad", label: "Registro de actividad", icon: SquareTerminal },
+        { href: "/configuracion/usuarios", label: "Roles de Usuario", icon: Settings },
+      ]
     : [];
 
   // Al navegar a una nueva página desde el drawer mobile, se cierra solo —
